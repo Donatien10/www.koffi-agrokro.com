@@ -1702,3 +1702,277 @@ footer a:hover {
   justify-content: space-between;
   align-items: center;
 }
+
+/* GALERIE PHOTOS JUDKA */
+#judkaPhotos {
+    width: 100%;
+}
+
+#judkaPhotos .cards-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+#judkaPhotos .info-card {
+    width: 100%;
+    overflow: hidden;
+}
+
+#judkaPhotos .card-icon {
+    display: block;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+#judkaPhotos .card-icon img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+}
+
+/* Sur téléphone */
+@media (max-width: 768px) {
+    #judkaPhotos .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Petit écran */
+@media (max-width: 480px) {
+    #judkaPhotos .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+/* Masquer proprement la galerie quand l'attribut hidden est présent */
+.asso-gallery[hidden] {
+    display: none !important;
+}
+
+/* En-tête de la galerie avec le bouton à droite */
+#judkaPhotos .judka-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+/* Bouton orange */
+#judkaPhotos .btn-toggle-photos {
+    background-color: #f97316;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#judkaPhotos .btn-toggle-photos:hover {
+    background-color: #ea580c;
+}
+
+/* Grille des photos : 3 colonnes sur ordinateur */
+#judkaPhotos .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+/* Masquer toutes les photos quand la classe photos-cachees est ajoutée par le JS */
+#judkaPhotos .cards-grid.photos-cachees {
+    display: none !important;
+}
+
+/* Mise en forme des cartes et images */
+#judkaPhotos .info-card {
+    width: 100%;
+    overflow: hidden;
+}
+
+#judkaPhotos .card-icon {
+    display: block;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+#judkaPhotos .card-icon img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+}
+
+/* Sur tablette / téléphone */
+@media (max-width: 768px) {
+    #judkaPhotos .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Sur petit écran */
+@media (max-width: 480px) {
+    #judkaPhotos .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.asso-gallery .asso-gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.asso-gallery .btn-toggle-photos {
+  background-color: #f97316;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.asso-gallery .btn-toggle-photos:hover {
+  background-color: #ea580c;
+}
+
+#mudekaPhotos .cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+.asso-gallery .cards-grid.photos-cachees {
+  display: none !important;
+}
+
+#mudekaPhotos .info-card {
+  width: 100%;
+  overflow: hidden;
+}
+
+#mudekaPhotos .card-icon {
+  display: block;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+#mudekaPhotos .card-icon img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  #mudekaPhotos .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  #mudekaPhotos .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+#commissionPhotos .cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+#commissionPhotos .info-card {
+  width: 100%;
+  overflow: hidden;
+}
+
+#commissionPhotos .card-icon {
+  display: block;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+#commissionPhotos .card-icon img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  #commissionPhotos .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  #commissionPhotos .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Alignement à gauche du bloc d'accueil */
+#accueil.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+#accueil .hero-content {
+  width: 100%;
+  max-width: 720px;
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+}
+
+#accueil .hero-content h1,
+#accueil .hero-content p,
+#accueil .hero-content .eyebrow {
+  text-align: left;
+}
+
+#accueil .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+  align-items: center;
+}
