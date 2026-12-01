@@ -197,41 +197,35 @@ button {
 /* SECTION ACCUEIL AVEC IMAGES DEFILANTES */
 #accueil,
 .hero {
-    position: relative;
-    min-height: 650px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    color: white;
-    overflow: hidden;
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  color: white;
+  overflow: hidden;
+  padding: 40px 8%;
 
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.50), rgba(0, 0, 0, 0.50)),
-        var(--hero-image, url("./07ddb9ef-2dee-4153-b75a-37cf729c03fc.png"));
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.50), rgba(0, 0, 0, 0.50)),
+    var(--hero-image, url("./07ddb9ef-2dee-4153-b75a-37cf729c03fc.png"));
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
+
 /* CONTENU DE LA PAGE D'ACCUEIL */
 .hero-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    padding: 40px 20px;
-}
-
-/* ADAPTATION AUX TELEPHONES */
-@media screen and (max-width: 768px) {
-    #accueil,
-    .hero {
-        min-height: 500px;
-        background-position: center;
-    }
-}
-
-.hero-content {
+  position: relative;
+  z-index: 2;
   max-width: 680px;
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+  padding: 20px 0;
 }
 
 .eyebrow,
@@ -243,11 +237,12 @@ button {
 }
 
 .hero h1 {
-  margin: 22px 0;
+  margin: 22px 0 15px;
   font-family: 'Playfair Display', serif;
-  font-size: clamp(42px, 6vw, 75px);
+  font-size: clamp(36px, 5vw, 60px);
   line-height: 1.12;
   font-weight: 600;
+  text-align: left;
 }
 
 .hero h1 em {
@@ -259,12 +254,14 @@ button {
   max-width: 530px;
   color: rgba(255, 255, 255, 0.85);
   font-size: 15px;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
+  text-align: left;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 14px;
 }
 
@@ -419,8 +416,9 @@ button {
 
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 22px;
+  margin-top: 20px;
 }
 
 .info-card {
@@ -436,12 +434,11 @@ button {
   box-shadow: var(--shadow);
 }
 
-/* Conteneur de l'image (Carré Parfait Responsive) */
 .card-icon {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1; /* Garantit un ratio 1:1 parfait (carré) */
-  margin-bottom: 20px;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 12px;
   overflow: hidden;
   border-radius: 8px;
   background: var(--cream);
@@ -451,8 +448,14 @@ button {
 .info-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Remplis le carré sans déformer la photo */
+  object-fit: cover;
+  object-position: center;
   border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.info-card:hover .card-icon img {
+  transform: scale(1.05);
 }
 
 .info-card h3 {
@@ -561,7 +564,7 @@ button {
 
 
 /* =========================================
-   MEMOIRE DES DISPARUS
+   MEMOIRE DES DISPARUS (GRILLE + VOIR PLUS)
 ========================================= */
 
 .memorial-section {
@@ -590,10 +593,58 @@ button {
   font-weight: 700;
 }
 
-.memorial-grid {
+#memorialGrid.memorial-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+  align-items: stretch;
+  margin-top: 25px;
+}
+
+#memorialGrid > article,
+#memorialGrid > div:not(.empty-state) {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+#memorialGrid img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #f3f4f6;
+  margin: 8px 0 12px 0;
+  display: block;
+}
+
+#memorialGrid .memorial-hidden {
+  display: none !important;
+}
+
+.memorial-more-wrap {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.btn-memorial-more {
+  background-color: #174b3a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-memorial-more:hover {
+  background-color: #103629;
 }
 
 .empty-state {
@@ -1028,12 +1079,12 @@ footer a:hover {
   background: #faf9f5;
   border: 1px solid #e6dfd0;
   border-left: 5px solid #d9ad58;
-  border-radius: 99px;
+  border-radius: 10px;
   padding: 18px;
 }
 
 #adminList button {
-  padding: 99px 13px;
+  padding: 8px 13px;
   margin: 8px 5px 0 0;
   border: none;
   border-radius: 5px;
@@ -1042,301 +1093,181 @@ footer a:hover {
 
 
 /* =========================================
-   RESPONSIVE TABLETTES
+   ASSOCIATIONS ET GALERIES
 ========================================= */
 
-@media (max-width: 1100px) {
-
-  .site-header {
-    padding-left: 5%;
-    padding-right: 5%;
-  }
-
-  #mainNav {
-    gap: 13px;
-  }
-
-  #mainNav a {
-    font-size: 11px;
-  }
-
-  .section {
-    padding: 80px 5%;
-  }
-
-  .suggestion-layout {
-    grid-template-columns: 1fr 1.3fr;
-  }
-
+.associations-section {
+  margin: 35px 0;
 }
 
-
-/* =========================================
-   RESPONSIVE TELEPHONES ET ÉCRANS INTERMÉDIAIRES
-========================================= */
-
-@media (max-width: 900px) {
-
-  .quartiers-wrapper {
-    flex-direction: column;
-  }
-  
-  .cards-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .village-main-image {
-    width: 100%;
-    margin-top: 20px;
-  }
-
-  .site-header {
-    min-height: 70px;
-    padding: 10px 5%;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  #mainNav {
-    display: none;
-    position: absolute;
-    top: 70px;
-    left: 0;
-    width: 100%;
-    padding: 20px 5%;
-    background: white;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-  }
-
-  #mainNav.active {
-    display: flex;
-  }
-
-  #mainNav a {
-    display: block;
-    width: 100%;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-  }
-
-  .hero {
-    min-height: 570px;
-    padding: 75px 6%;
-    background-position: center;
-  }
-
-  .hero h1 {
-    font-size: 47px;
-  }
-
-  .hero-note {
-    right: 6%;
-    font-size: 8px;
-  }
-
-  .welcome-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .welcome-art {
-    min-height: 330px;
-  }
-
-  .welcome-copy h3 {
-    font-size: 30px;
-  }
-
-  .dark-band {
-    padding: 60px 6%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 25px;
-  }
-
-  .dark-band h2 {
-    font-size: 35px;
-  }
-
-  .section-heading h2 {
-    font-size: 35px;
-  }
-
-  .leaders-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .suggestion-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-inner {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .contact-inner h2 {
-    font-size: 32px;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
-  }
-
-}
-
-
-/* =========================================
-   PETITS ECRANS (MOBILES)
-========================================= */
-
-@media (max-width: 500px) {
-
-  .section {
-    padding: 65px 5%;
-  }
-
-  .hero {
-    min-height: 540px;
-  }
-
-  .hero h1 {
-    font-size: 39px;
-  }
-
-  .hero-content p {
-    font-size: 13px;
-  }
-
-  .hero-actions {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .leaders-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .memorial-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .memorial-tools {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .memorial-tools input {
-    width: 100%;
-  }
-
-  .fact-row {
-    gap: 20px;
-  }
-
-  .suggestion-panel,
-  .suggestion-public {
-    padding: 18px;
-  }
-
-  .suggestion-list-heading {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  #refreshSuggestions {
-    width: 100%;
-  }
-
-  .contact-inner h2 {
-    font-size: 28px;
-  }
-
-  .contact-box {
-    padding: 22px;
-  }
-
-  .admin-header,
-  .admin-section {
-    padding: 18px;
-  }
-
-  #personForm {
-    grid-template-columns: 1fr;
-  }
-
+@keyframes changerCouleurBande {
+  0% { background-color: #4CAF50; }
+  33% { background-color: #2196F3; }
+  66% { background-color: #F44336; }
+  100% { background-color: #4CAF50; }
 }
 
 .accordion-btn {
   width: 100%;
-  padding: 15px;
+  padding: 18px;
   background: #174b3a;
+  animation: changerCouleurBande 6s infinite;
   color: white;
   border: none;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  font-weight: bold;
   cursor: pointer;
   text-align: left;
-  font-size: 18px;
-  border-radius: 8px;
 }
 
 .accordion-content {
-  display: none;
-  padding: 15px;
+  padding: 20px;
   background: #f7f5ef;
+  border-radius: 0 0 10px 10px;
 }
 
-.accordion.active .accordion-content {
+.association-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.asso-tab-btn {
+  padding: 10px 18px;
+  background: #ffffff;
+  color: #174b3a;
+  border: 2px solid #174b3a;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.asso-tab-btn:hover {
+  background: #226b53;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.asso-tab-btn.active {
+  background-color: #c29b38;
+  border-color: #c29b38;
+  color: #fff;
+}
+
+.asso-gallery {
+  margin-top: 25px;
+  padding: 25px;
+  background-color: #fdfbf7;
+  border: 1px solid #e0dbce;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.asso-gallery[hidden],
+.accordion-content[hidden] {
+  display: none !important;
+}
+
+.asso-gallery h3 {
+  color: #174b3a;
+  margin-bottom: 8px;
+}
+
+.asso-gallery p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.asso-gallery .asso-gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.asso-gallery .btn-toggle-photos {
+  background-color: #f97316;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.asso-gallery .btn-toggle-photos:hover {
+  background-color: #ea580c;
+}
+
+#judkaPhotos .cards-grid,
+#mudekaPhotos .cards-grid,
+#commissionPhotos .cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+.asso-gallery .cards-grid.photos-cachees {
+  display: none !important;
+}
+
+#judkaPhotos .info-card,
+#mudekaPhotos .info-card,
+#commissionPhotos .info-card {
+  width: 100%;
+  overflow: hidden;
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+#judkaPhotos .card-icon,
+#mudekaPhotos .card-icon,
+#commissionPhotos .card-icon {
   display: block;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 10px;
 }
 
-.hero {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    min-height: 650px;
-    padding: 50px 8%;
-    color: white;
+#judkaPhotos .card-icon img,
+#mudekaPhotos .card-icon img,
+#commissionPhotos .card-icon img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
 }
 
-.hero-content {
-    max-width: 550px;
-    margin-right: auto;
-    margin-left: 0;
-    text-align: left;
-    position: relative;
-    z-index: 2;
+.asso-gallery .info-card h4 {
+  color: #174b3a;
+  margin: 12px 0 6px;
 }
 
-.hero-content h1,
-.hero-content p {
-    text-align: left;
+.photo-date {
+  color: #a4772e;
+  font-weight: bold;
+  font-size: 13px;
 }
 
-.hero-content .hero-buttons {
-    display: flex;
-    justify-content: flex-start;
-    gap: 15px;
-    flex-wrap: wrap;
-}
 
-@media (max-width: 768px) {
-    .hero {
-        justify-content: flex-start;
-        padding: 30px 20px;
-    }
-
-    .hero-content {
-        margin: 0;
-        text-align: left;
-    }
-}
+/* =========================================
+   FORMULAIRE HOMMAGE
+========================================= */
 
 .memorial-form-container {
   max-width: 650px;
@@ -1344,7 +1275,7 @@ footer a:hover {
   padding: 25px;
   background: #fff;
   border-radius: 15px;
-  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
 }
 
 .memorial-form-container h3 {
@@ -1432,137 +1363,156 @@ footer a:hover {
   background: #d9ad58;
   color: #103629;
 }
-.association-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 10px;
+
+
+/* =========================================
+   RESPONSIVE TABLETTES & MOBILES
+========================================= */
+
+@media (max-width: 1100px) {
+  .site-header {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  #mainNav {
+    gap: 13px;
+  }
+
+  #mainNav a {
+    font-size: 11px;
+  }
+
+  .section {
+    padding: 80px 5%;
+  }
+
+  .suggestion-layout {
+    grid-template-columns: 1fr 1.3fr;
+  }
 }
 
-.asso-tab-btn {
-  background-color: var(--primary, #174b3a);
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background 0.3s;
+@media (max-width: 900px) {
+  .quartiers-wrapper {
+    flex-direction: column;
+  }
+
+  #memorialGrid.memorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .village-main-image {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .site-header {
+    min-height: 70px;
+    padding: 10px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  #mainNav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 20px 5%;
+    background: white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  #mainNav.active {
+    display: flex;
+  }
+
+  #mainNav a {
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: 500px;
+    padding: 50px 6%;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero-note {
+    right: 6%;
+    font-size: 8px;
+  }
+
+  .welcome-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .welcome-art {
+    min-height: 330px;
+  }
+
+  .welcome-copy h3 {
+    font-size: 30px;
+  }
+
+  .dark-band {
+    padding: 60px 6%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .dark-band h2 {
+    font-size: 35px;
+  }
+
+  .section-heading h2 {
+    font-size: 35px;
+  }
+
+  .leaders-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .suggestion-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .contact-inner h2 {
+    font-size: 32px;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
-.asso-tab-btn:hover {
-  background-color: #226b53;
-}
-
-.asso-gallery {
-  margin-top: 30px;
-  padding: 20px;
-  background: #fdfbf7;
-  border-radius: 8px;
-  border: 1px solid #e0dbce;
-}
-
-
-
-/* ASSOCIATIONS ET GALERIES */
-
-.associations-section {
-  margin: 35px 0;
-}
-
-.accordion-btn {
-  width: 100%;
-  padding: 18px;
-  background: #174b3a;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.accordion-content {
-  padding: 20px;
-  background: #f7f5ef;
-  border-radius: 0 0 10px 10px;
-}
-
-.association-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 15px;
-}
-
-.asso-tab-btn {
-  padding: 12px 20px;
-  background: #ffffff;
-  color: #174b3a;
-  border: 2px solid #174b3a;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.asso-tab-btn:hover,
-.asso-tab-btn.active {
-  background: #174b3a;
-  color: white;
-}
-
-.asso-gallery {
-  margin-top: 25px;
-  padding: 20px;
-  background: #f7f5ef;
-  border-radius: 12px;
-}
-
-.asso-gallery h3 {
-  color: #174b3a;
-  margin-bottom: 10px;
-}
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-top: 20px;
-}
-
-.asso-gallery .info-card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  padding: 12px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-}
-
-.asso-gallery .info-card img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.asso-gallery .info-card h4 {
-  color: #174b3a;
-  margin: 12px 0 6px;
-}
-
-.photo-date {
-  color: #a4772e;
-  font-weight: bold;
-  font-size: 13px;
-}
-
-/* Masquer les éléments fermés */
-.asso-gallery[hidden],
-.accordion-content[hidden] {
-  display: none !important;
+@media (max-width: 768px) {
+  #judkaPhotos .cards-grid,
+  #mudekaPhotos .cards-grid,
+  #commissionPhotos .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 600px) {
@@ -1573,406 +1523,89 @@ footer a:hover {
   .asso-tab-btn {
     width: 100%;
   }
+}
 
-  .cards-grid {
+@media (max-width: 520px) {
+  #memorialGrid.memorial-grid {
     grid-template-columns: 1fr;
   }
 }
 
-
-/* ========================================================== */
-/* CORRECTIFS CSS POUR LES IMAGES ET LES CARTES D'ASSOCIATIONS */
-/* ========================================================== */
-
-/* Conteneur de l'image dans les cartes pour un format carré et propre */
-.info-card .card-icon {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1; /* Force un format parfaitement carré */
-  overflow: hidden;
-  border-radius: 8px;
-  background-color: #f0f0f0;
-  margin-bottom: 12px;
-}
-
-/* Ajustement parfait de l'image à l'intérieur de son conteneur */
-.info-card .card-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Évite que l'image soit déformée */
-  object-position: center;
-  transition: transform 0.3s ease;
-}
-
-/* Effet de zoom léger au survol de la souris sur l'image */
-.info-card:hover .card-icon img {
-  transform: scale(1.05);
-}
-
-/* Style des galeries d'associations lorsqu'elles s'ouvrent */
-.asso-gallery {
-  margin-top: 25px;
-  padding: 25px;
-  background-color: #fdfbf7;
-  border: 1px solid #e0dbce;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-.asso-gallery h3 {
-  color: #174b3a;
-  margin-bottom: 8px;
-}
-
-.asso-gallery p {
-  color: #555;
-  margin-bottom: 20px;
-}
-
-/* Boutons de sélection des associations */
-.association-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 15px;
-}
-
-.asso-tab-btn {
-  background-color: #174b3a;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s, transform 0.2s;
-}
-
-.asso-tab-btn:hover {
-  background-color: #226b53;
-  transform: translateY(-2px);
-}
-
-/* Bouton actif lorsqu'on clique dessus */
-.asso-tab-btn.active {
-  background-color: #c29b38; /* Couleur dorée pour indiquer la sélection */
-  color: #fff;
-}
-
-.hero {
-  min-height: 50vh !important; /* Réduit la hauteur à 50% de l'écran au lieu de 100vh */
-  padding: 40px 20px !important; /* Réduit les espacements intérieurs */
-}
-
-.hero-content h1 {
-  font-size: 2.2rem !important; /* Ajuste la taille du titre principal */
-  margin-bottom: 15px !important;
-}
-
-.hero-content p {
-  font-size: 1rem !important; /* Réduit la taille du paragraphe */
-  margin-bottom: 20px !important;
-}
-
-@keyframes changerCouleurBande {
-  0% {
-    background-color: #4CAF50; /* Vert initial */
+@media (max-width: 500px) {
+  .section {
+    padding: 65px 5%;
   }
-  33% {
-    background-color: #2196F3; /* Bleu intermédiaire */
+
+  .hero {
+    min-height: 460px;
   }
-  66% {
-    background-color: #F44336; /* Rouge */
+
+  .hero h1 {
+    font-size: 36px;
   }
-  100% {
-    background-color: #4CAF50; /* Retour au vert pour une boucle fluide */
+
+  .hero-content p {
+    font-size: 13px;
   }
-}
 
-.accordion-btn {
-  /* Vos styles existants pour le bouton, puis ajoutez l'animation : */
-  animation: changerCouleurBande 6s infinite; /* L'animation tourne en boucle toutes les 6 secondes */
-  color: #fff; /* Assurez-vous que le texte reste lisible (blanc par exemple) */
-  padding: 10px 15px;
-  border: none;
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* GALERIE PHOTOS JUDKA */
-#judkaPhotos {
-    width: 100%;
-}
-
-#judkaPhotos .cards-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
-    width: 100%;
-}
-
-#judkaPhotos .info-card {
-    width: 100%;
-    overflow: hidden;
-}
-
-#judkaPhotos .card-icon {
-    display: block;
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-    border-radius: 10px;
-}
-
-#judkaPhotos .card-icon img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    display: block;
-    border-radius: 10px;
-}
-
-/* Sur téléphone */
-@media (max-width: 768px) {
-    #judkaPhotos .cards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* Petit écran */
-@media (max-width: 480px) {
-    #judkaPhotos .cards-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-
-
-/* Masquer proprement la galerie quand l'attribut hidden est présent */
-.asso-gallery[hidden] {
-    display: none !important;
-}
-
-/* En-tête de la galerie avec le bouton à droite */
-#judkaPhotos .judka-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-}
-
-/* Bouton orange */
-#judkaPhotos .btn-toggle-photos {
-    background-color: #f97316;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-#judkaPhotos .btn-toggle-photos:hover {
-    background-color: #ea580c;
-}
-
-/* Grille des photos : 3 colonnes sur ordinateur */
-#judkaPhotos .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
-    width: 100%;
-}
-
-/* Masquer toutes les photos quand la classe photos-cachees est ajoutée par le JS */
-#judkaPhotos .cards-grid.photos-cachees {
-    display: none !important;
-}
-
-/* Mise en forme des cartes et images */
-#judkaPhotos .info-card {
-    width: 100%;
-    overflow: hidden;
-}
-
-#judkaPhotos .card-icon {
-    display: block;
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-    border-radius: 10px;
-    margin-bottom: 10px;
-}
-
-#judkaPhotos .card-icon img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    display: block;
-    border-radius: 10px;
-}
-
-/* Sur tablette / téléphone */
-@media (max-width: 768px) {
-    #judkaPhotos .cards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* Sur petit écran */
-@media (max-width: 480px) {
-    #judkaPhotos .cards-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-.asso-gallery .asso-gallery-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.asso-gallery .btn-toggle-photos {
-  background-color: #f97316;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 16px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.asso-gallery .btn-toggle-photos:hover {
-  background-color: #ea580c;
-}
-
-#mudekaPhotos .cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-  width: 100%;
-}
-
-.asso-gallery .cards-grid.photos-cachees {
-  display: none !important;
-}
-
-#mudekaPhotos .info-card {
-  width: 100%;
-  overflow: hidden;
-}
-
-#mudekaPhotos .card-icon {
-  display: block;
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-  border-radius: 10px;
-  margin-bottom: 10px;
-}
-
-#mudekaPhotos .card-icon img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  display: block;
-  border-radius: 10px;
-}
-
-@media (max-width: 768px) {
-  #mudekaPhotos .cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
   }
-}
 
-@media (max-width: 480px) {
-  #mudekaPhotos .cards-grid {
+  .leaders-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .memorial-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .memorial-tools input {
+    width: 100%;
+  }
+
+  .fact-row {
+    gap: 20px;
+  }
+
+  .suggestion-panel,
+  .suggestion-public {
+    padding: 18px;
+  }
+
+  .suggestion-list-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #refreshSuggestions {
+    width: 100%;
+  }
+
+  .contact-inner h2 {
+    font-size: 28px;
+  }
+
+  .contact-box {
+    padding: 22px;
+  }
+
+  .admin-header,
+  .admin-section {
+    padding: 18px;
+  }
+
+  #personForm {
     grid-template-columns: 1fr;
   }
 }
 
-
-
-#commissionPhotos .cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-  width: 100%;
-}
-
-#commissionPhotos .info-card {
-  width: 100%;
-  overflow: hidden;
-}
-
-#commissionPhotos .card-icon {
-  display: block;
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-  border-radius: 10px;
-  margin-bottom: 10px;
-}
-
-#commissionPhotos .card-icon img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  display: block;
-  border-radius: 10px;
-}
-
-@media (max-width: 768px) {
-  #commissionPhotos .cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 480px) {
+  #judkaPhotos .cards-grid,
+  #mudekaPhotos .cards-grid,
   #commissionPhotos .cards-grid {
     grid-template-columns: 1fr;
   }
-}
-
-/* Alignement à gauche du bloc d'accueil */
-#accueil.hero {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-}
-
-#accueil .hero-content {
-  width: 100%;
-  max-width: 720px;
-  margin-left: 0;
-  margin-right: auto;
-  text-align: left;
-}
-
-#accueil .hero-content h1,
-#accueil .hero-content p,
-#accueil .hero-content .eyebrow {
-  text-align: left;
-}
-
-#accueil .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: flex-start;
-  align-items: center;
 }
