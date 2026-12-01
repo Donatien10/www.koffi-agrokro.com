@@ -687,21 +687,37 @@
     </p>
   </div>
 
-  <!-- RECHERCHE DES HOMMAGES -->
-  <div class="memorial-tools">
-    <input
-      id="memorialSearch"
-      type="search"
-      placeholder="Rechercher par nom ou quartier..."
-      aria-label="Rechercher une personne"
+  <!-- BOUTON AFFICHER / MASQUER -->
+  <div class="memorial-header-bar">
+    <button
+      type="button"
+      id="toggleMemorialBtn"
+      class="btn-toggle-memorial"
+      aria-expanded="false"
+      aria-controls="memorialPanel"
     >
-    <span id="memorialCount">0 hommage</span>
+      Afficher la mémoire des disparus
+    </button>
   </div>
 
-  <!-- LISTE DES HOMMAGES VALIDÉS -->
-  <div class="memorial-grid" id="memorialGrid">
-    <div class="empty-state">
-      Les hommages validés apparaîtront ici.
+  <!-- CONTENU REPLIABLE AU DÉPART -->
+  <div id="memorialPanel" hidden>
+    <!-- RECHERCHE DES HOMMAGES -->
+    <div class="memorial-tools">
+      <input
+        id="memorialSearch"
+        type="search"
+        placeholder="Rechercher par nom ou quartier..."
+        aria-label="Rechercher une personne"
+      >
+      <span id="memorialCount">0 hommage</span>
+    </div>
+
+    <!-- LISTE DES HOMMAGES VALIDÉS -->
+    <div class="memorial-grid" id="memorialGrid">
+      <div class="empty-state">
+        Les hommages validés apparaîtront ici.
+      </div>
     </div>
   </div>
 
@@ -719,59 +735,76 @@
     </p>
   </div>
 
-  <div class="suggestion-layout">
+  <!-- BOUTON AFFICHER / MASQUER -->
+  <div class="suggestion-header-bar">
+    <button
+      type="button"
+      id="toggleSuggestionBtn"
+      class="btn-toggle-suggestion"
+      aria-expanded="false"
+      aria-controls="suggestionPanel"
+    >
+      Afficher les suggestions et discussions
+    </button>
+  </div>
 
-    <div class="suggestion-panel">
-      <h3>Proposer une suggestion</h3>
-      <p>Partagez vos idées et vos propositions avec toute la communauté.</p>
+  <!-- CONTENU REPLIABLE AU DÉPART -->
+  <div id="suggestionPanel" hidden>
+    <div class="suggestion-layout">
 
-      <form id="suggestionForm">
+      <div class="suggestion-panel">
+        <h3>Proposer une suggestion</h3>
+        <p>Partagez vos idées et vos propositions avec toute la communauté.</p>
 
-        <label for="suggestionNom">Votre nom ou pseudonyme</label>
-        <input
-          type="text"
-          id="suggestionNom"
-          maxlength="60"
-          placeholder="Exemple : Un habitant du village"
-          required
-        >
+        <form id="suggestionForm">
 
-        <label for="suggestionContenu">Votre suggestion</label>
-        <textarea
-          id="suggestionContenu"
-          maxlength="2000"
-          placeholder="Écrivez votre idée ou proposition..."
-          required
-        ></textarea>
+          <label for="suggestionNom">Votre nom ou pseudonyme</label>
+          <input
+            type="text"
+            id="suggestionNom"
+            maxlength="60"
+            placeholder="Exemple : Un habitant du village"
+            required
+          >
 
-        <button type="submit" id="suggestionButton">
-          Publier ma suggestion
-        </button>
+          <label for="suggestionContenu">Votre suggestion</label>
+          <textarea
+            id="suggestionContenu"
+            maxlength="2000"
+            placeholder="Écrivez votre idée ou proposition..."
+            required
+          ></textarea>
 
-        <p id="suggestionMessage" aria-live="polite"></p>
+          <button type="submit" id="suggestionButton">
+            Publier ma suggestion
+          </button>
 
-      </form>
-    </div>
+          <p id="suggestionMessage" aria-live="polite"></p>
 
-    <div class="suggestion-public">
+        </form>
+      </div>
 
-      <div class="suggestion-list-heading">
-        <div>
-          <h3>Les suggestions des habitants</h3>
-          <p>Consultez les propositions et participez aux discussions.</p>
+      <div class="suggestion-public">
+
+        <div class="suggestion-list-heading">
+          <div>
+            <h3>Les suggestions des habitants</h3>
+            <p>Consultez les propositions et participez aux discussions.</p>
+          </div>
+
+          <button type="button" id="refreshSuggestions">
+            Actualiser
+          </button>
         </div>
 
-        <button type="button" id="refreshSuggestions">
-          Actualiser
-        </button>
-      </div>
+        <div id="suggestionList" aria-live="polite">
+          Chargement des suggestions...
+        </div>
 
-      <div id="suggestionList" aria-live="polite">
-        Chargement des suggestions...
       </div>
-
     </div>
   </div>
+
 </section>
 
 <!-- ================= CONTACT ================= -->

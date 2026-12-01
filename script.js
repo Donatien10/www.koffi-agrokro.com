@@ -427,3 +427,103 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+const PAR_PAGE = 4; // 4 hommages affichés au départ (1 seule ligne sur grand écran)
+// ==========================================
+// 3. MÉMOIRE DES DISPARUS REPLIABLE + "VOIR PLUS"
+// ==========================================
+const toggleMemorialBtn = document.getElementById("toggleMemorialBtn");
+const memorialPanel = document.getElementById("memorialPanel");
+const memorialGrid = document.getElementById("memorialGrid");
+const memorialSearch = document.getElementById("memorialSearch");
+
+if (toggleMemorialBtn && memorialPanel) {
+  toggleMemorialBtn.addEventListener("click", function () {
+    const estOuvert = toggleMemorialBtn.getAttribute("aria-expanded") === "true";
+    const prochainEtat = !estOuvert;
+
+    toggleMemorialBtn.setAttribute("aria-expanded", String(prochainEtat));
+    memorialPanel.hidden = !prochainEtat;
+    toggleMemorialBtn.textContent = prochainEtat
+      ? "Masquer la mémoire des disparus"
+      : "Afficher la mémoire des disparus";
+  });
+}
+
+if (memorialGrid) {
+  const PAR_PAGE = 4; // 4 cartes affichées quand la mémoire est ouverte
+  let limiteActuelle = PAR_PAGE;
+
+  const moreWrap = document.createElement("div");
+  moreWrap.className = "memorial-more-wrap";
+  moreWrap.style.display = "none";
+
+  const moreBtn = document.createElement("button");
+  moreBtn.type = "button";
+  moreBtn.className = "btn-memorial-more";
+  moreWrap.appendChild(moreBtn);
+  memorialGrid.insertAdjacentElement("afterend", moreWrap);
+
+  function actualiserAffichageMemorial() {
+    const cartes = Array.from(memorialGrid.children).filter(
+      (el) => !el.classList.contains("empty-state")
+    );
+
+    const enRecherche = memorialSearch && memorialSearch.value.trim() !== "";
+
+    if (enRecherche || cartes.length <= limiteActuelle) {
+      cartes.forEach((carte) => carte.classList.remove("memorial-hidden"));
+      moreWrap.style.display = "none";
+      return;
+    }
+
+    cartes.forEach((carte, index) => {
+      if (index < limiteActuelle) {
+        carte.classList.remove("memorial-hidden");
+      } else {
+        carte.classList.add("memorial-hidden");
+      }
+    });
+
+    const restants = cartes.length - limiteActuelle;
+    moreBtn.textContent = `Afficher plus d'hommages (${restants} restant${restants > 1 ? "s" : ""})`;
+    moreWrap.style.display = "block";
+  }
+
+  moreBtn.addEventListener("click", function () {
+    limiteActuelle += PAR_PAGE;
+    actualiserAffichageMemorial();
+  });
+
+  if (memorialSearch) {
+    memorialSearch.addEventListener("input", function () {
+      if (this.value.trim() === "") {
+        limiteActuelle = PAR_PAGE;
+      }
+      actualiserAffichageMemorial();
+    });
+  }
+
+  const observer = new MutationObserver(actualiserAffichageMemorial);
+  observer.observe(memorialGrid, { childList: true });
+  actualiserAffichageMemorial();
+}
+
+// ==========================================
+// 3B. SUGGESTIONS ET DISCUSSIONS REPLIABLES
+// ==========================================
+const toggleSuggestionBtn = document.getElementById("toggleSuggestionBtn");
+const suggestionPanel = document.getElementById("suggestionPanel");
+
+if (toggleSuggestionBtn && suggestionPanel) {
+  toggleSuggestionBtn.addEventListener("click", function () {
+    const estOuvert = toggleSuggestionBtn.getAttribute("aria-expanded") === "true";
+    const prochainEtat = !estOuvert;
+
+    toggleSuggestionBtn.setAttribute("aria-expanded", String(prochainEtat));
+    suggestionPanel.hidden = !prochainEtat;
+    toggleSuggestionBtn.textContent = prochainEtat
+      ? "Masquer les suggestions et discussions"
+      : "Afficher les suggestions et discussions";
+  });
+}

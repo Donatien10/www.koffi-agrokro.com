@@ -1609,3 +1609,195 @@ footer a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Grille compacte sur 4 colonnes pour ne pas allonger la page */
+#memorialGrid.memorial-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  align-items: start;
+  margin-top: 20px;
+}
+
+#memorialGrid > article,
+#memorialGrid > div:not(.empty-state) {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+#memorialGrid img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #f3f4f6;
+  margin: 6px 0 10px 0;
+  display: block;
+}
+
+#memorialGrid .memorial-hidden {
+  display: none !important;
+}
+
+.memorial-more-wrap {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.btn-memorial-more {
+  background-color: #174b3a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-memorial-more:hover {
+  background-color: #103629;
+}
+
+@media (max-width: 900px) {
+  #memorialGrid.memorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  #memorialGrid.memorial-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* ================= MÉMOIRE DES DISPARUS REPLIABLE ================= */
+.memorial-header-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-toggle-memorial {
+  background-color: #174b3a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.btn-toggle-memorial:hover {
+  background-color: #103629;
+}
+
+#memorialPanel[hidden] {
+  display: none !important;
+}
+
+#memorialGrid.memorial-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  align-items: start;
+  margin-top: 20px;
+}
+
+#memorialGrid > article,
+#memorialGrid > div:not(.empty-state) {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+#memorialGrid img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #f3f4f6;
+  margin: 6px 0 10px 0;
+  display: block;
+}
+
+#memorialGrid .memorial-hidden {
+  display: none !important;
+}
+
+.memorial-more-wrap {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.btn-memorial-more {
+  background-color: #d9ad58;
+  color: #103629;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-memorial-more:hover {
+  background-color: #e8c47d;
+}
+
+@media (max-width: 900px) {
+  #memorialGrid.memorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  #memorialGrid.memorial-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ================= SUGGESTIONS ET DISCUSSIONS REPLIABLES ================= */
+.suggestion-header-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-toggle-suggestion {
+  background-color: #174b3a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.btn-toggle-suggestion:hover {
+  background-color: #103629;
+}
+
+#suggestionPanel[hidden] {
+  display: none !important;
+}
