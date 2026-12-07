@@ -1801,3 +1801,156 @@ footer a:hover {
 #suggestionPanel[hidden] {
   display: none !important;
 }
+
+/* ================= TOUTES LES ÉCRITURES EN BLEU ================= */
+:root {
+  --green: #0f3d6e;
+  --deep: #092544;
+}
+
+.brand strong,
+.welcome-copy h3,
+.fact-row div strong,
+.section-heading h2,
+.info-card h3,
+.leader-info h3,
+#memorialCount,
+.suggestion-panel h3,
+.suggestion-public h3,
+#suggestionForm label,
+.reply-form label,
+#refreshSuggestions,
+.suggestion-card h4,
+.reply-item strong,
+.admin-header h1,
+.admin-header a,
+.admin-section h2,
+#personForm label,
+.asso-gallery h3,
+.asso-gallery .info-card h4,
+.memorial-form-container h3,
+.memorial-form-container label,
+#photoPreview p {
+  color: #0f3d6e !important;
+}
+
+.asso-tab-btn {
+  color: #0f3d6e !important;
+  border-color: #0f3d6e !important;
+}
+
+.asso-tab-btn:hover {
+  background-color: #1a5a9e !important;
+  color: #ffffff !important;
+}
+
+.asso-tab-btn.active {
+  background-color: #c29b38 !important;
+  border-color: #c29b38 !important;
+  color: #ffffff !important;
+}
+
+#refreshSuggestions:hover {
+  background-color: #0f3d6e !important;
+  color: #ffffff !important;
+}
+
+/* ================= ANIMATION ROUGE -> BLEU -> NOIR SUR LE BOUTON MÉMOIRE ================= */
+@keyframes cycleRougeBleuNoir {
+  0% {
+    background-color: #dc2626; /* Rouge */
+    color: #ffffff;
+  }
+  33% {
+    background-color: #0f3d6e; /* Bleu */
+    color: #ffffff;
+  }
+  66% {
+    background-color: #111827; /* Noir */
+    color: #ffffff;
+  }
+  100% {
+    background-color: #dc2626; /* Retour au rouge pour une boucle fluide */
+    color: #ffffff;
+  }
+}
+
+.btn-toggle-memorial {
+  animation: cycleRougeBleuNoir 4.5s infinite ease-in-out !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.btn-toggle-memorial:hover {
+  filter: brightness(1.1);
+}
+
+/* ================= ANIMATION ROUGE -> BLEU -> NOIR SUR LES BOUTONS MÉMOIRE & SUGGESTIONS ================= */
+@keyframes cycleRougeBleuNoir {
+  0% {
+    background-color: #dc2626; /* Rouge */
+    color: #ffffff;
+  }
+  33% {
+    background-color: #0f3d6e; /* Bleu */
+    color: #ffffff;
+  }
+  66% {
+    background-color: #111827; /* Noir */
+    color: #ffffff;
+  }
+  100% {
+    background-color: #dc2626; /* Retour au rouge pour une boucle fluide */
+    color: #ffffff;
+  }
+}
+
+.btn-toggle-memorial,
+.btn-toggle-suggestion {
+  animation: cycleRougeBleuNoir 4.5s infinite ease-in-out !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.btn-toggle-memorial:hover,
+.btn-toggle-suggestion:hover {
+  filter: brightness(1.1);
+}
+/* ================= ANIMATION ROUGE -> BLEU -> NOIR SUR LE BOUTON RETOUR AU SITE ================= */
+@keyframes cycleRougeBleuNoir {
+  0% {
+    background-color: #dc2626; /* Rouge */
+    color: #ffffff;
+  }
+  33% {
+    background-color: #0f3d6e; /* Bleu */
+    color: #ffffff;
+  }
+  66% {
+    background-color: #111827; /* Noir */
+    color: #ffffff;
+  }
+  100% {
+    background-color: #dc2626; /* Retour au rouge pour une boucle fluide */
+    color: #ffffff;
+  }
+}
+
+.admin-header a,
+.admin-header .button,
+.admin-header a[href*="index"] {
+  animation: cycleRougeBleuNoir 4.5s infinite ease-in-out !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-header a:hover,
+.admin-header .button:hover,
+.admin-header a[href*="index"]:hover {
+  filter: brightness(1.1);
+}

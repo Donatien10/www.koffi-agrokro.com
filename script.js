@@ -527,3 +527,5 @@ if (toggleSuggestionBtn && suggestionPanel) {
       : "Afficher les suggestions et discussions";
   });
 }
+
+
